@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Министерство экономики и финансов — Республика Узбекистан</title>
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --accent:#0b67d0;
+    --muted:#6b7280;
+    --glass: rgba(255,255,255,0.75);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background: linear-gradient(180deg,#f6f8fb 0%, #eef4ff 100%);
+    color:#0b1a2b;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background: linear-gradient(90deg,var(--accent), #36a3ff);
+    color:white;
+    padding:20px 18px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    box-shadow:0 6px 18px rgba(11,103,208,0.12);
+  }
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo{
+    width:56px;height:56px;
+    background:rgba(255,255,255,0.15);
+    border-radius:8px;
+    display:grid;place-items:center;
+    font-weight:700;
+    box-shadow: inset 0 -4px 12px rgba(0,0,0,0.06);
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+  nav{display:flex;gap:14px;align-items:center}
+  nav a{
+    color:rgba(255,255,255,0.95);
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 10px;border-radius:8px;
+  }
+  nav a:hover{background:rgba(255,255,255,0.08)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .btn{
+    background:rgba(255,255,255,0.12);
+    color:white;padding:8px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:600;
+  }
+  main{max-width:1100px;margin:26px auto;padding:0 18px;}
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:20px;
+    align-items:start;
+    margin-bottom:22px;
+  }
+  .panel{
+    background:var(--card);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 6px 20px rgba(12,20,40,0.06);
+  }
+  .hero-left h2{margin:6px 0 10px;font-size:22px}
+  .muted{color:var(--muted);font-size:14px}
+  .kpi-grid{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .kpi{
+    background:linear-gradient(180deg, #fff, #fbfdff);
+    border-radius:10px;padding:12px;flex:1 1 140px;min-width:140px;
+    box-shadow:0 4px 12px rgba(13,22,40,0.04);
+  }
+  .kpi .num{font-size:20px;font-weight:700;color:var(--accent)}
+  .kpi .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+  /* right column */
+  .traffic{display:flex;flex-direction:column;gap:12px}
+  .mini-card{background:linear-gradient(90deg,#f8fbff,#ffffff);padding:12px;border-radius:10px}
+  /* sections */
+  section{margin:16px 0}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .project{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff)}
+  h3{margin:0 0 8px}
+  .muted-2{color: #4b5563;font-size:13px}
+  footer{max-width:1100px;margin:20px auto;padding:18px;color:var(--muted)}
+  /* responsive */
+  @media(max-width:940px){
+    .hero{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 10px}
+    nav{display:none}
+    .brand h1{font-size:15px}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+  }
+
+  /* mobile menu button */
+  .hamb{
+    display:none;
+    background:transparent;border:0;color:white;font-size:20px;
+  }
+  @media(max-width:600px){ .hamb{display:inline-block} }
+
+  /* language toggle */
+  .langbtn{background:transparent;border:1px solid rgba(255,255,255,0.18);padding:6px 8px;border-radius:8px;color:white;font-weight:700}
+  /* small table */
+  .table{width:100%;border-collapse:collapse;font-size:14px}
+  .table th{text-align:left;padding:8px;background:#f3f6fb;border-radius:6px}
+  .table td{padding:10px;border-top:1px solid #eef2f7}
+  /* search */
+  .search{
+    display:flex;gap:8px;align-items:center;background:#ffffff;padding:8px;border-radius:10px;
+    box-shadow:0 6px 18px rgba(15,25,45,0.04);
+  }
+  input[type="search"]{border:0;outline:none;font-size:14px}
+  /* footer links */
+  .frow{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  a.dark{color:var(--muted);text-decoration:none}
+  /* simple svg chart container */
+  .chart-wrap{padding:12px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="white" stroke-opacity="0.18"/>
+          <path d="M6 12h12M6 8h12M6 16h8" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="title">Министерство экономики и финансов<br><small style="font-weight:500;opacity:0.9;font-size:12px">Республика Узбекистан</small></h1>
+      </div>
+    </div>
+
+    <nav id="nav">
+      <a href="#about" data-i18n="nav_about">О министерстве</a>
+      <a href="#services" data-i18n="nav_services">Услуги</a>
+      <a href="#projects" data-i18n="nav_projects">Проекты</a>
+      <a href="#data" data-i18n="nav_data">Данные</a>
+      <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+    </nav>
+
+    <div class="controls">
+      <button class="search" aria-label="Поиск">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="search" placeholder="Поиск..." />
+      </button>
+      <button class="langbtn" id="langBtn">RU / UZ</button>
+      <button class="hamb" id="mbtn" aria-label="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="panel hero-left">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <p class="muted" id="crumb">Государственный портал • Финансы</p>
+          <h2 id="hero-title">Экономика и устойчивый рост для всех</h2>
+          <p class="muted">Разработка фискальной политики, поддержка малого бизнеса, инвестиции и международное сотрудничество.</p>
+        </div>
+        <div style="text-align:right">
+          <small class="muted">Контакт горячей линии</small>
+          <div style="font-weight:700;margin-top:6px">+998 71 200 00 00</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-hidden="false">
+        <div class="kpi">
+          <div class="num" id="kpi1">6.5%</div>
+          <div class="lbl" data-i18n="gdp_growth">Рост ВВП (год)</div>
+        </div>
+        <div class="kpi">
+          <div class="num" id="kpi2">2.1%</div>
+          <div class="lbl" data-i18n="inflation">Инфляция (год)</div>
+        </div>
+        <div class="kpi">
+          <div class="num" id="kpi3">₿ 14.3B</div>
+          <div class="lbl" data-i18n="budget">Годовой бюджет</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="#projects" style="background:white;color:var(--accent)">Наши проекты</a>
+        <a class="btn" href="#contacts" style="background:rgba(255,255,255,0.12)">Обратная связь</a>
+      </div>
+    </div>
+
+    <aside class="traffic">
+      <div class="panel mini-card">
+        <strong data-i18n="news_head">Последние новости</strong>
+        <div style="margin-top:10px">
+          <div style="font-weight:700">Пилот по цифровому налогообложению</div>
+          <div class="muted-2" style="margin-top:6px;font-size:13px">Запущен пилот в трёх регионах</div>
+        </div>
+      </div>
+
+      <div class="panel mini-card">
+        <strong data-i18n="quick_links">Быстрые ссылки</strong>
+        <ul style="margin:10px 0 0 16px;color:var(--muted);font-size:14px">
+          <li>Инвестиционные проекты</li>
+          <li>Публичные закупки</li>
+          <li>Отчёты и данные</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="panel">
+    <h3 data-i18n="about_title">О министерстве</h3>
+    <p class="muted-2" id="about-text">
+      Министерство экономики и финансов Республики Узбекистан — формирует и реализует
+      экономическую и финансовую политику, обеспечивает устойчивый рост, финансовую
+      стабильность и прозрачность государственных расходов.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h3 data-i18n="services_title">Услуги</h3>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="project">
+        <h4 data-i18n="service1">Поддержка бизнеса</h4>
+        <p class="muted-2">Гранты, льготные кредиты, консультации для МСП.</p>
+      </div>
+      <div class="project">
+        <h4 data-i18n="service2">Финансовая отчетность</h4>
+        <p class="muted-2">Публикации бюджета, аудиторские отчеты, прозрачность расходов.</p>
+      </div>
+      <div class="project">
+        <h4 data-i18n="service3">Инвестиции</h4>
+        <p class="muted-2">Содействие иностранным и местным инвестициям, защита инвесторов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="panel">
+    <h3 data-i18n="projects_title">Основные проекты</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <div class="project">
+          <h4>Национальная платформа инвестиций</h4>
+          <p class="muted-2">Единый портал для инвесторов с интерактивными картами проектов и трекингом заявок.</p>
+        </div>
+
+        <div class="project" style="margin-top:10px">
+          <h4>Цифровизация налоговой системы</h4>
+          <p class="muted-2">Автоматизация учёта, упрощение расчётов, прозрачность.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="project">
+          <h4>Программа устойчивого развития</h4>
+          <p class="muted-2">Финансирование зелёных проектов и модернизация инфраструктуры.</p>
+        </div>
+
+        <div class="project" style="margin-top:10px">
+          <h4>Поддержка экспортёров</h4>
+          <p class="muted-2">Логистика, субсидии, международные выставки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section id="data">
+    <h3 data-i18n="data_title">Ключевые данные</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="panel chart-wrap">
+        <strong>Динамика поступлений (условно)</strong>
+        <svg viewBox="0 0 300 140" style="width:100%;height:140px;margin-top:8px">
+          <!-- grid -->
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#36a3ff"/><stop offset="1" stop-color="#0b67d0"/></linearGradient></defs>
+          <rect x="0" y="0" width="300" height="140" rx="8" fill="transparent"/>
+          <!-- bars -->
+          <g transform="translate(20,12)">
+            <!-- months labels -->
+            <text x="0" y="122" font-size="10" fill="#6b7280">Янв</text>
+            <text x="40" y="122" font-size="10" fill="#6b7280">Фев</text>
+            <text x="80" y="122" font-size="10" fill="#6b7280">Мар</text>
+            <text x="120" y="122" font-size="10" fill="#6b7280">Апр</text>
+            <text x="160" y="122" font-size="10" fill="#6b7280">Май</text>
+            <text x="200" y="122" font-size="10" fill="#6b7280">Июн</text>
+
+            <!-- bars values (example) -->
+            <rect x="0"   y="40" width="20" height="80" rx="4" fill="url(#g1)"/>
+            <rect x="40"  y="60" width="20" height="60" rx="4" fill="url(#g1)" opacity="0.9"/>
+            <rect x="80"  y="30" width="20" height="90" rx="4" fill="url(#g1)" opacity="0.85"/>
+            <rect x="120" y="50" width="20" height="70" rx="4" fill="url(#g1)" opacity="0.95"/>
+            <rect x="160" y="20" width="20" height="100" rx="4" fill="url(#g1)"/>
+            <rect x="200" y="45" width="20" height="75" rx="4" fill="url(#g1)" opacity="0.9"/>
+          </g>
+        </svg>
+        <p class="muted-2" style="margin-top:8px">Примечание: график демонстрационный</p>
+      </div>
+
+      <div class="panel">
+        <strong>Открытые данные</strong>
+        <table class="table" style="margin-top:8px">
+          <thead><tr><th>Показатель</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Бюджет (год)</td><td>14.3 млрд</td></tr>
+            <tr><td>Экспорт</td><td>8.1 млрд</td></tr>
+            <tr><td>Инвестиции</td><td>3.2 млрд</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px" class="muted-2">Все данные условны — для демо-прототипа.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="panel">
+    <h3 data-i18n="contacts_title">Контакты</h3>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+      <div style="flex:1;min-width:260px">
+        <p class="muted-2"><strong>Адрес:</strong> г. Ташкент, ул. Примерная, 1</p>
+        <p class="muted-2"><strong>Горячая линия:</strong> +998 71 200 00 00</p>
+        <p class="muted-2"><strong>Email:</strong> info@mef.uz (demo)</p>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <form onsubmit="event.preventDefault(); alert(msgFor());" style="display:flex;flex-direction:column;gap:8px">
+          <input type="text" id="name" placeholder="Имя" style="padding:10px;border-radius:8px;border:1px solid #e6eefc" required>
+          <input type="email" id="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid #e6eefc" required>
+          <textarea id="message" rows="3" placeholder="Сообщение" style="padding:10px;border-radius:8px;border:1px solid #e6eefc" required></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="submit" style="background:var(--accent);color:white">Отправить</button>
+            <button type="reset" class="btn" style="background:#eef4ff;color:var(--accent);font-weight:700">Сброс</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="align-items:flex-start">
+    <div>
+      <strong>Министерство экономики и финансов Республики Узбекистан</strong>
+      <div class="muted" style="margin-top:6px">© <span id="year"></span> Все права защищены • Demo</div>
+    </div>
+    <div style="margin-left:auto" class="frow">
+      <a class="dark" href="#" data-i18n="privacy">Политика конфиденциальности</a>
+      <a class="dark" href="#" data-i18n="open_data">Открытые данные</a>
+      <a class="dark" href="#" data-i18n="accessibility">Доступность</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // small helpers
+  const i18n = {
+    ru: {
+      nav_about: "О министерстве",
+      nav_services: "Услуги",
+      nav_projects: "Проекты",
+      nav_data: "Данные",
+      nav_contacts: "Контакты",
+      gdp_growth: "Рост ВВП (год)",
+      inflation: "Инфляция (год)",
+      budget: "Годовой бюджет",
+      news_head: "Последние новости",
+      quick_links: "Быстрые ссылки",
+      about_title: "О министерстве",
+      services_title: "Услуги",
+      service1: "Поддержка бизнеса",
+      service2: "Финансовая отчетность",
+      service3: "Инвестиции",
+      projects_title: "Основные проекты",
+      data_title: "Ключевые данные",
+      contacts_title: "Контакты",
+      privacy: "Политика конфиденциальности",
+      open_data: "Открытые данные",
+      accessibility: "Доступность"
+    },
+    uz: {
+      nav_about: "Vazirlik haqida",
+      nav_services: "Xizmatlar",
+      nav_projects: "Loyihalar",
+      nav_data: "Ma'lumotlar",
+      nav_contacts: "Aloqa",
+      gdp_growth: "Yillik YAIM o'sishi",
+      inflation: "Inflyatsiya (yil)",
+      budget: "Yillik byudjet",
+      news_head: "So'nggi yangiliklar",
+      quick_links: "Tez havolalar",
+      about_title: "Vazirlik haqida",
+      services_title: "Xizmatlar",
+      service1: "Biznesga ko'mak",
+      service2: "Moliya hisobotlari",
+      service3: "Investitsiyalar",
+      projects_title: "Asosiy loyihalar",
+      data_title: "Asosiy ko'rsatkichlar",
+      contacts_title: "Aloqa",
+      privacy: "Maxfiylik siyosati",
+      open_data: "Ochiq ma'lumotlar",
+      accessibility: "Qulaylik"
+    }
+  };
+
+  // language toggle
+  let lang = 'ru';
+  const langBtn = document.getElementById('langBtn');
+  function applyLang() {
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      el.textContent = i18n[lang][key] || i18n['ru'][key] || key;
+    });
+    // change some headlines
+    if(lang==='uz'){
+      document.getElementById('title').innerHTML = "Iqtisodiyot va Moliya Vazirligi<br><small style='font-weight:500;opacity:0.9;font-size:12px'>O'zbekiston Respublikasi</small>";
+      document.getElementById('hero-title').textContent = "Barqaror iqtisodiy o'sish va kelajak uchun siyosat";
+      document.getElementById('about-text').textContent = "Iqtisodiyot va moliya vazirligi — iqtisodiy va moliyaviy siyosatni ishlab chiqadi va amalga oshiradi, barqaror o'sishni taʼminlaydi.";
+    } else {
+      document.getElementById('title').innerHTML = "Министерство экономики и финансов<br><small style='font-weight:500;opacity:0.9;font-size:12px'>Республика Узбекистан</small>";
+      document.getElementById('hero-title').textContent = "Экономика и устойчивый рост для всех";
+      document.getElementById('about-text').textContent = "Министерство экономики и финансов Республики Узбекистан — формирует и реализует экономическую и финансовую политику, обеспечивает устойчивый рост, финансовую стабильность и прозрачность государственных расходов.";
+    }
+  }
+  langBtn.addEventListener('click', ()=>{
+    lang = (lang==='ru') ? 'uz' : 'ru';
+    applyLang();
+  });
+  applyLang();
+
+  // fill year
+  document.getElementById('year').textContent = (new Date()).getFullYear();
+
+  // mobile menu (simple)
+  const mbtn = document.getElementById('mbtn');
+  const nav = document.getElementById('nav');
+  mbtn.addEventListener('click', ()=>{
+    if(nav.style.display === 'flex'){ nav.style.display = 'none'; }
+    else { nav.style.display = 'flex'; nav.style.flexDirection='column'; nav.style.position='absolute'; nav.style.right='18px'; nav.style.top='66px'; nav.style.background='white'; nav.style.padding='10px'; nav.style.borderRadius='8px'; boxShadow(); }
+  });
+  function boxShadow(){ nav.style.boxShadow = '0 6px 20px rgba(11,20,40,0.12)'; }
+
+  // demo "message sent" logic
+  function msgFor(){
+    const n = document.getElementById('name').value || 'Пользователь';
+    if(lang==='uz') return `Rahmat, ${n}! Xabaringiz qabul qilindi (demo).`;
+    return `Спасибо, ${n}! Ваше сообщение отправлено (демо).`;
+  }
+
+  // sample: animate KPI numbers (simple)
+  function animateKPI(id, target, suffix=''){
+    const el = document.getElementById(id);
+    if(!el) return;
+    let cur = 0;
+    const step = Math.max(1, Math.floor(target/40));
+    const timer = setInterval(()=>{
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(timer); }
+      el.textContent = cur + suffix;
+    }, 18);
+  }
+  // start demo animation
+  setTimeout(()=>{ animateKPI('kpi1', 65, '%'); animateKPI('kpi2', 21, '%'); animateKPI('kpi3', 14300, ' млн'); }, 600);
+
+  // simple search highlight (demo)
+  document.getElementById('search').addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('section, .project, .panel').forEach(node=>{
+      if(!q) { node.style.opacity = 1; node.style.transform='none'; return; }
+      const text = node.innerText.toLowerCase();
+      node.style.opacity = text.includes(q) ? 1 : 0.35;
+    });
+  });
+
+</script>
+</body>
+		</html>
